@@ -1,4 +1,4 @@
-package com.roidnet.spicesubstitutes
+package com.roidnet.airfryerrecipes
 
 import io.flutter.embedding.android.FlutterActivity
 
