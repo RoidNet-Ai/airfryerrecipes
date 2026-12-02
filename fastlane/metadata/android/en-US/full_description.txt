@@ -1,14 +1,12 @@
-Spice Substitutes & Finder
-
-Ran out of cumin, sumac or five spice in the middle of a recipe? Spice Substitutes is a 100-spice guide with flavors, uses and tested substitution ideas for every entry.
+Air Fryer Recipes collects 41 original air fryer recipes with a time and temperature chart.
 
 Features:
-• Spice library: 100+ spices with flavor notes, common uses and regional origins, in English and Arabic
-• Substitute finder: pick the spice you ran out of and get practical alternatives, including ratio hints
-• Blend recipes: make your own garam masala, zaatar, taco seasoning, Chinese five spice, ras el hanout and more
-• Shopping list: add spices you need and check them off at the store
-• Search by name, flavor or dish
-• Works fully offline
+• 41 recipes with ingredients, steps and servings
+• Time and temperature chart for common foods
+• Search and favorites
 • English and Arabic interface
+• Works fully offline
 
-Whether you need spice substitutes for cumin, a sumac alternative for fattoush, or a homemade five spice blend, this guide has you covered. All content is written originally.
+Cooking times vary by air fryer model; check food is cooked through.
+
+For support and inquiries: info@roidnet.com
