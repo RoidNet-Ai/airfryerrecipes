@@ -3,6 +3,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'core/recipes.dart';
 import 'core/strings.dart';
 
+import 'features/settings/settings_page.dart';
 void main() => runApp(const App());
 
 class App extends StatefulWidget {
@@ -176,6 +177,11 @@ class _HomeState extends State<Home> {
 
     return Scaffold(
       appBar: AppBar(title: Text(s.t('app_name')), actions: [
+          IconButton(
+            icon: const Icon(Icons.settings_outlined),
+            onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute(builder: (_) => const RoidnetSettingsPage())),
+          ),
         TextButton(
           onPressed: () => widget.onLang(s.code == 'en' ? 'ar' : 'en'),
           child: Text(s.code == 'en' ? 'عربي' : 'EN', style: const TextStyle(color: Colors.white)),
