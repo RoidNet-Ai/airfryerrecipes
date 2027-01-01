@@ -1,7 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -35,9 +34,12 @@ void main() {
 
   Future<void> pumpApp(WidgetTester tester) async {
     SharedPreferences.setMockInitialValues({'language': 'en'});
+    debugPrint('back_guard: pack ready');
     final prefs = await SharedPreferences.getInstance();
+    debugPrint('back_guard: prefs ready');
     final controller = AppController.forTest(pack, prefs);
     await tester.pumpWidget(RoidApp(controller: controller));
+    debugPrint('back_guard: widget pumped');
     await tester.pump(const Duration(milliseconds: 400));
   }
 
