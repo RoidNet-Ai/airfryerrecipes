@@ -25,7 +25,7 @@ class SettingsPage extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.fromLTRB(20, 18, 20, 32),
       children: [
-        PageHeader(kicker: s.t('tabSettings'), title: s.t('tabSettings')),
+        PageHeader(kicker: s.t('kickerApp'), title: s.t('tabSettings')),
         const SizedBox(height: 16),
         SectionCard(
           title: s.t('settingsLanguage'),

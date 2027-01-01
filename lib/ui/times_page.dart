@@ -51,7 +51,7 @@ class _ChartBodyState extends State<_ChartBody> {
       children: [
         if (widget.embedded)
           PageHeader(
-            kicker: s.t('tabTimes'),
+            kicker: s.t('kickerChart'),
             title: s.t('chartTitle'),
             subtitle: s.t('chartSub', {'n': '${c.content.chart.length}'}),
           ),
@@ -90,6 +90,11 @@ class _ChartBodyState extends State<_ChartBody> {
           ),
         ),
         const SizedBox(height: 14),
+        Text(
+          s.t('chartSub', {'n': '${c.content.chart.length}'}),
+          style: theme.textTheme.bodySmall,
+        ),
+        const SizedBox(height: 10),
         if (rows.isEmpty)
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 40),

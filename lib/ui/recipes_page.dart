@@ -52,7 +52,7 @@ class _RecipesPageState extends State<RecipesPage> {
       padding: const EdgeInsets.fromLTRB(20, 18, 20, 28),
       children: [
         PageHeader(
-          kicker: s.t('tabRecipes'),
+          kicker: s.t('kickerLibrary'),
           title: s.t('tabRecipes'),
           subtitle: s.t('homeFreeNote', {
             'free': '${c.freeShown}',

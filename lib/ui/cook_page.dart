@@ -188,7 +188,7 @@ class _CookPageState extends State<CookPage> {
                     children: [
                       IconButton(
                         onPressed: () => _setMinutes(_timerMinutes - 1),
-                        icon: const Icon(Icons.remove_circle_outline),
+                        icon: const Icon(Icons.remove),
                         tooltip: '-1',
                       ),
                       Padding(
@@ -207,7 +207,7 @@ class _CookPageState extends State<CookPage> {
                       ),
                       IconButton(
                         onPressed: () => _setMinutes(_timerMinutes + 1),
-                        icon: const Icon(Icons.add_circle_outline),
+                        icon: const Icon(Icons.add),
                         tooltip: '+1',
                       ),
                     ],

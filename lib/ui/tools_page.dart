@@ -48,7 +48,7 @@ class _ToolsPageState extends State<ToolsPage> {
     return ListView(
       padding: const EdgeInsets.fromLTRB(20, 18, 20, 28),
       children: [
-        PageHeader(kicker: s.t('tabTools'), title: s.t('tabTools')),
+        PageHeader(kicker: s.t('kickerKitchen'), title: s.t('tabTools')),
         const SizedBox(height: 14),
         SectionCard(
           title: s.t('converterTitle'),
