@@ -1,12 +1,36 @@
+import java.util.Properties
+import java.io.FileInputStream
+
 plugins {
     id("com.android.application")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
 }
 
+// The upload keystore is written by the release workflow from the repo's
+// KEYSTORE_* secrets. The file existing is not enough: an empty secret decodes
+// to a zero-byte keystore and the build dies at the signing step, so the test
+// is a real password and a real alias, and the fallback is the debug key.
+val keystoreProperties = Properties()
+val keystoreFile = rootProject.file("key.properties")
+val hasReleaseKey: Boolean = run {
+    if (!keystoreFile.exists()) return@run false
+    keystoreProperties.load(FileInputStream(keystoreFile))
+    val store = keystoreProperties.getProperty("storePassword", "")
+    val alias = keystoreProperties.getProperty("keyAlias", "")
+    val keyFile = rootProject.file("app/upload-key.jks")
+    store.isNotBlank() && alias.isNotBlank() && keyFile.exists() && keyFile.length() > 0
+}
+
+// The AdMob application id comes from the build, never from a committed file:
+// an app that ships another app's id serves no ads and earns nothing.
+val admobAppId: String = (project.findProperty("admobAppId") as String?)
+    ?: System.getenv("ADMOB_APP_ID_ANDROID")
+    ?: ""
+
 android {
     namespace = "com.roidnet.airfryerrecipes"
-    compileSdk = flutter.compileSdkVersion
+    compileSdk = 36
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
@@ -15,25 +39,38 @@ android {
     }
 
     defaultConfig {
-        // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
         applicationId = "com.roidnet.airfryerrecipes"
-        // You can update the following values to match your application needs.
-        // For more information, see: https://flutter.dev/to/review-gradle-config.
-        minSdk = flutter.minSdkVersion
-        targetSdk = flutter.targetSdkVersion
-        // Uses the version code from pubspec.yaml. When using split APKs, 1000 * ABI_VERSION
-        // is added automatically by Flutter. (https://developer.android.com/studio/build/configure-apk-splits#configure-APK-versions)
-        // You can force using the value of versionCode by specifying the `-P force-version-code-ignoring-abi=true`
-        // flag during build.
+        minSdk = 23
+        targetSdk = 36
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+        manifestPlaceholders["admobAppId"] = admobAppId
+    }
+
+    signingConfigs {
+        if (hasReleaseKey) {
+            create("release") {
+                storeFile = rootProject.file("app/upload-key.jks")
+                storePassword = keystoreProperties.getProperty("storePassword")
+                keyAlias = keystoreProperties.getProperty("keyAlias")
+                keyPassword = keystoreProperties.getProperty("keyPassword")
+            }
+        }
     }
 
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = if (hasReleaseKey) {
+                signingConfigs.getByName("release")
+            } else {
+                signingConfigs.getByName("debug")
+            }
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro",
+            )
         }
     }
 }
