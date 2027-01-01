@@ -8,6 +8,7 @@ import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart' show FontLoader, rootBundle;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -27,6 +28,30 @@ import 'package:airfryerrecipes/ui/tools_page.dart';
 
 const double _width = 1080;
 const double _height = 1920;
+
+/// The test runner ships one font, and it draws every character as a box. A
+/// capture built without the app's own fonts is a page of rectangles, so the
+/// real fonts are loaded first.
+Future<void> _loadFonts() async {
+  final fonts = <String, List<String>>{
+    'Almarai': [
+      'assets/fonts/almarai/Almarai-Regular.ttf',
+      'assets/fonts/almarai/Almarai-Bold.ttf',
+      'assets/fonts/almarai/Almarai-ExtraBold.ttf',
+    ],
+    'Noto Sans': [
+      'assets/fonts/noto/NotoSans-Regular.ttf',
+      'assets/fonts/noto/NotoSans-Bold.ttf',
+    ],
+  };
+  for (final entry in fonts.entries) {
+    final loader = FontLoader(entry.key);
+    for (final path in entry.value) {
+      loader.addFont(rootBundle.load(path));
+    }
+    await loader.load();
+  }
+}
 
 Future<void> _capture(WidgetTester tester, String name) async {
   final boundary = tester.renderObject<RenderRepaintBoundary>(
@@ -64,6 +89,7 @@ void main() {
 
   for (final lang in const ['en', 'ar']) {
     testWidgets('capture $lang', (tester) async {
+      await tester.runAsync(_loadFonts);
       tester.view.physicalSize = const Size(_width, _height);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);

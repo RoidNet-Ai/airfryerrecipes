@@ -45,7 +45,8 @@ class _HeroArtState extends State<HeroArt> with SingleTickerProviderStateMixin {
   /// A capture build draws the poster still. A repeating controller keeps
   /// scheduling frames, and a widget test that reads the layer as an image
   /// waits on a raster that never settles.
-  static const bool _still = bool.fromEnvironment('CAPTURE_MODE');
+  static const bool _still =
+      bool.fromEnvironment('CAPTURE_MODE') && !kReleaseMode;
 
   late final AnimationController _controller = AnimationController(
     vsync: this,
