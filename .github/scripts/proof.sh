@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+# Build the release twice, once per language, install each on the emulator,
+# launch it, and keep a screenshot and the logcat. Called by the emulator
+# runner's single-line script, because that runner flattens a multi-line
+# script into one line and a shell loop does not survive that.
+set -euo pipefail
+
+VERSION_NAME="${VERSION_NAME:-1.0.0}"
+VERSION_CODE="${VERSION_CODE:-1}"
+PKG="com.roidnet.airfryerrecipes"
+
+mkdir -p proof
+for LANG_CODE in en ar; do
+  echo "=== $LANG_CODE"
+  flutter pub get
+  flutter build apk --release \
+    --build-name="$VERSION_NAME" \
+    --build-number="$VERSION_CODE" \
+    --dart-define=APP_LANG="$LANG_CODE" \
+    -PallowDebugSigning=true
+  cp build/app/outputs/flutter-apk/app-release.apk "proof/airfryerrecipes-$LANG_CODE.apk"
+  sha256sum "proof/airfryerrecipes-$LANG_CODE.apk"
+
+  adb wait-for-device
+  adb install -r "proof/airfryerrecipes-$LANG_CODE.apk"
+  adb shell am force-stop "$PKG"
+  adb logcat -c
+  adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1
+  sleep 25
+  adb shell screencap -p "/sdcard/home-$LANG_CODE.png"
+  adb pull "/sdcard/home-$LANG_CODE.png" "proof/home-$LANG_CODE.png"
+  adb logcat -d > "proof/logcat-$LANG_CODE.txt"
+
+  PID=$(adb shell pidof "$PKG" | tr -d '\r')
+  test -n "$PID" || { echo "the app is not running after launch"; exit 1; }
+  adb shell dumpsys activity activities | grep -m1 mResumedActivity | grep -q airfryerrecipes \
+    || { echo "the app is not the resumed activity"; exit 1; }
+  adb uninstall "$PKG"
+done
