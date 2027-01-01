@@ -9,6 +9,12 @@ name: Emulator proof
 
 on:
   workflow_dispatch:
+  # A push that touches this file asks for a proof run on a branch, where
+  # workflow_dispatch is not available until the lane exists on the default
+  # branch. The file carries nothing but the request.
+  push:
+    paths:
+      - 'store/.proof-request'
     inputs:
       version_name:
         description: 'Version name'
