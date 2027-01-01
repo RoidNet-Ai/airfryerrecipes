@@ -13,11 +13,12 @@ mkdir -p proof
 for LANG_CODE in en ar; do
   echo "=== $LANG_CODE"
   flutter pub get
+  # Universal, because the emulator is x86_64 and the phones are arm64: a
+  # single-ABI build would either not install or prove the wrong binary.
   flutter build apk --release \
     --build-name="$VERSION_NAME" \
     --build-number="$VERSION_CODE" \
     --dart-define=APP_LANG="$LANG_CODE" \
-    --target-platform android-arm64 \
     -PallowDebugSigning=true
   cp build/app/outputs/flutter-apk/app-release.apk "proof/airfryerrecipes-$LANG_CODE.apk"
   sha256sum "proof/airfryerrecipes-$LANG_CODE.apk"
