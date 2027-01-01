@@ -24,9 +24,16 @@ val hasReleaseKey: Boolean = run {
 
 // The AdMob application id comes from the build, never from a committed file:
 // an app that ships another app's id serves no ads and earns nothing.
-val admobAppId: String = (project.findProperty("admobAppId") as String?)
-    ?: System.getenv("ADMOB_APP_ID_ANDROID")
-    ?: ""
+val admobAppId: String = ((project.findProperty("admobAppId") as String?)
+    ?: System.getenv("ADMOB_APP_ID_ANDROID"))
+    ?.trim()
+    ?.takeIf { it.startsWith("ca-app-pub-") }
+    // The ads SDK's provider throws at process start on an empty id, so a
+    // build with no id does not start at all. Google's test application id is
+    // the only well-formed value available before this app has an AdMob
+    // record; the Dart side refuses to request an ad unless it has real unit
+    // ids, so nothing is served and nothing is earned.
+    ?: "ca-app-pub-3940256099942544~3347511713"
 
 // A release build must never be signed with the debug key by accident in CI.
 // The proof lane is the one place that signs with it, and it says so out loud
