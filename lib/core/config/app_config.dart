@@ -1,38 +1,56 @@
-/// Central app configuration (RoidNet standard).
+/// Every constant the app needs, in one place. Nothing else in the code
+/// hardcodes a package id, a link or a contact address.
 class AppConfig {
   AppConfig._();
 
-  static const String appNameEn = 'Air Fryer Recipes';
-  static const String appNameAr = 'Air Fryer Recipes';
-
-  // Standard RoidNet settings/contact config (skills: roidnet-standards)
   static const String packageName = 'com.roidnet.airfryerrecipes';
-  static String get packageSuffix => packageName.replaceFirst('com.roidnet.', '');
-  static const bool isReligiousApp = false;
-  static const String feedbackCollection = 'feedback';
-  static String get privacyPolicyUrl =>
-      'https://roidnet.com/links/app-privacy.html?utm_source=$packageSuffix';
-  static String get termsOfUseUrl =>
-      'https://roidnet.com/links/app-terms.html?utm_source=$packageSuffix';
-  static String get iqraUrl =>
-      'https://roidnet.com/links/iqra.html?utm_source=$packageSuffix';
-  static String get ourAppsUrl =>
-      'https://roidnet.com/links/apps.html?utm_source=$packageSuffix';
-  static String get whatsappChannelUrl =>
-      'https://roidnet.com/l/wa-channel/?utm_source=$packageSuffix';
-  static const String roidnetUrl = 'https://roidnet.com/';
+
+  /// A build-time language override, used by the proof lane: two release
+  /// builds of the same code, one forced to English and one to Arabic, so the
+  /// emulator proves both languages on the exact build that ships. Empty in a
+  /// store build, where the person's own choice decides.
+  static const String forcedLanguage = String.fromEnvironment('APP_LANG');
+
+  /// The package without its org prefix. Used for UTM tags and for the
+  /// RevenueCat project name, so the three stay spelled the same way.
+  static const String suffix = 'airfryerrecipes';
+
+  static const String nameEn = 'Air Fryer Recipes & Times';
+  static const String nameAr = 'وصفات القلاية الهوائية';
+
+  /// The line under the name on the first-run pages.
+  static const String taglineEn = 'Times, temperatures and steps that work';
+  static const String taglineAr = 'أوقات ودرجات وخطوات تعمل فعلًا';
+
+  static const String privacyUrl = 'https://roidnet.com/links/app-privacy.html';
+  static const String termsUrl = 'https://roidnet.com/links/app-terms.html';
+  static const String websiteUrl = 'https://roidnet.com';
+
+  /// English UI contact is the support mailbox; Arabic UI contact is one
+  /// WhatsApp button on the owner's number. The number itself never appears
+  /// as text anywhere in the app.
   static const String supportEmail = 'info@roidnet.com';
-  static const String developerName = 'RoidNet';
-  static const String whatsappNumber = '+963933025098';
-  static const String contactPhone = '+963 933 025 098';
-  static String getWhatsappUrl(String languageCode) {
-    final isArabic = languageCode == 'ar';
-    final appName = isArabic ? appNameAr : appNameEn;
-    final message = isArabic
-        ? 'السلام عليكم، أنا قادم من تطبيق ($appName) وأرغب في الاستفسار عن خدمات تطوير التطبيقات مخصصة.'
-        : 'Hello, I am coming from ($appName) app and I want to inquire about custom app development services.';
-    return 'https://wa.me/${whatsappNumber.replaceAll('+', '').replaceAll(' ', '')}?text=${Uri.encodeComponent(message)}';
-  }
-  static String get playStoreUrl =>
+  static const String whatsappNumber = '963933025098';
+
+  /// The prefilled Arabic message, word for word as the owner wrote it.
+  static const String whatsappMessageAr =
+      'السلام عليكم، أنا قادم من تطبيق (وصفات القلاية الهوائية) وأرغب في الاستفسار عن خدمات تطوير التطبيقات المخصصة.';
+
+  static const String storeUrlAndroid =
       'https://play.google.com/store/apps/details?id=$packageName';
+  static const String storeUrlIos = 'https://apps.apple.com/app/id0000000000';
+
+  /// Every outbound link carries the app's own tag, so the owner can tell
+  /// which app a visit came from.
+  static String tagged(String url) {
+    final uri = Uri.tryParse(url);
+    if (uri == null) return url;
+    return uri
+        .replace(queryParameters: {
+          ...uri.queryParameters,
+          'utm_source': suffix,
+          'utm_medium': 'app',
+        })
+        .toString();
+  }
 }
