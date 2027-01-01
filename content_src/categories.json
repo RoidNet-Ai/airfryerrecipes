@@ -1,0 +1,10 @@
+[
+ {"id":"chicken","en":"Chicken","ar":"الدجاج","icon":"chicken"},
+ {"id":"beef","en":"Beef and Lamb","ar":"اللحم البقري والغنم","icon":"beef"},
+ {"id":"fish","en":"Fish and Seafood","ar":"السمك والمأكولات البحرية","icon":"fish"},
+ {"id":"vegetables","en":"Vegetables","ar":"الخضار","icon":"veg"},
+ {"id":"potatoes","en":"Potatoes","ar":"البطاطس","icon":"potato"},
+ {"id":"breakfast","en":"Breakfast","ar":"الفطور","icon":"egg"},
+ {"id":"snacks","en":"Snacks and Sides","ar":"المقبلات والأطباق الجانبية","icon":"snack"},
+ {"id":"desserts","en":"Desserts","ar":"الحلويات","icon":"sweet"}
+]
