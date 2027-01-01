@@ -31,8 +31,14 @@ Future<void> _capture(WidgetTester tester, String name) async {
   final boundary = tester.renderObject<RenderRepaintBoundary>(
     find.byKey(const ValueKey('capture')),
   );
-  final image = await boundary.toImage(pixelRatio: 1);
-  final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
+  late final ui.Image image;
+  late final ByteData? bytes;
+  // toImage needs the real raster, and the fake clock of a widget test does
+  // not run one. Without runAsync it never returns.
+  await tester.runAsync(() async {
+    image = await boundary.toImage(pixelRatio: 1);
+    bytes = await image.toByteData(format: ui.ImageByteFormat.png);
+  });
   final dir = Directory('store/captures');
   if (!dir.existsSync()) dir.createSync(recursive: true);
   File('${dir.path}/$name.png').writeAsBytesSync(bytes!.buffer.asUint8List());
