@@ -24,14 +24,14 @@ import 'package:airfryerrecipes/ui/settings_page.dart';
 import 'package:airfryerrecipes/ui/times_page.dart';
 import 'package:airfryerrecipes/ui/tools_page.dart';
 
-const double _width = 1080 / 3;
-const double _height = 1920 / 3;
+const double _width = 1080;
+const double _height = 1920;
 
 Future<void> _capture(WidgetTester tester, String name) async {
   final boundary = tester.renderObject<RenderRepaintBoundary>(
     find.byKey(const ValueKey('capture')),
   );
-  final image = await boundary.toImage(pixelRatio: 3);
+  final image = await boundary.toImage(pixelRatio: 1);
   final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
   final dir = Directory('store/captures');
   if (!dir.existsSync()) dir.createSync(recursive: true);
@@ -41,6 +41,14 @@ Future<void> _capture(WidgetTester tester, String name) async {
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
+  // This file writes files, so it only runs when a capture run asks for it:
+  // the ordinary suite must not spend a minute drawing sixteen screens and
+  // leaving them in the tree.
+  if (!const bool.fromEnvironment('CAPTURE_MODE')) {
+    test('store capture is skipped unless CAPTURE_MODE is set', () {}, skip: true);
+    return;
+  }
+
   final pack = ContentPack.from(
     jsonDecode(File('assets/content.json').readAsStringSync())
         as Map<String, dynamic>,
@@ -49,8 +57,8 @@ void main() {
 
   for (final lang in const ['en', 'ar']) {
     testWidgets('capture $lang', (tester) async {
-      tester.view.physicalSize = const Size(_width * 3, _height * 3);
-      tester.view.devicePixelRatio = 3;
+      tester.view.physicalSize = const Size(_width, _height);
+      tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
 
       SharedPreferences.setMockInitialValues({
