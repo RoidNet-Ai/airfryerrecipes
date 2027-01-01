@@ -1,4 +1,4 @@
-import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:airfryerrecipes/app.dart';
+import 'package:airfryerrecipes/data/models.dart';
 import 'package:airfryerrecipes/data/store.dart';
 
 /// The back button is the one control every Android owner presses without
@@ -21,9 +22,21 @@ import 'package:airfryerrecipes/data/store.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
+  /// The pack comes off disk, the way the other widget tests read it.
+  ///
+  /// `AppController.load()` goes through `rootBundle`, and an asset load
+  /// inside a widget test's fake clock can sit unresolved and burn the whole
+  /// suite's timeout. The content is the same file; only the reader differs.
+  late final ContentPack pack;
+  setUpAll(() {
+    final raw = File('assets/content.json').readAsStringSync();
+    pack = ContentPack.from(jsonDecode(raw) as Map<String, dynamic>);
+  });
+
   Future<void> pumpApp(WidgetTester tester) async {
     SharedPreferences.setMockInitialValues({'language': 'en'});
-    final controller = await AppController.load();
+    final prefs = await SharedPreferences.getInstance();
+    final controller = AppController.forTest(pack, prefs);
     await tester.pumpWidget(RoidApp(controller: controller));
     await tester.pump(const Duration(milliseconds: 400));
   }
