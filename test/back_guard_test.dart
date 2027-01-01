@@ -1,0 +1,82 @@
+import 'dart:io';
+
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'package:airfryerrecipes/app.dart';
+import 'package:airfryerrecipes/data/store.dart';
+
+/// The back button is the one control every Android owner presses without
+/// reading anything. The promise: back on a tab returns home, back on home
+/// warns once and stays, a second press inside two seconds leaves, and a page
+/// pushed on top of the shell pops one step.
+///
+/// The source guard at the bottom fails the build rather than a screen: delete
+/// the PopScope, the notice or the window and this file goes red before a build
+/// that exits on the first press can ship.
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  Future<void> pumpApp(WidgetTester tester) async {
+    SharedPreferences.setMockInitialValues({'language': 'en'});
+    final controller = await AppController.load();
+    await tester.pumpWidget(RoidApp(controller: controller));
+    await tester.pump(const Duration(milliseconds: 400));
+  }
+
+  List<String> watchExit(WidgetTester tester) {
+    final calls = <String>[];
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      SystemChannels.platform,
+      (call) async {
+        if (call.method == 'SystemNavigator.pop') calls.add(call.method);
+        return null;
+      },
+    );
+    addTearDown(() => tester.binding.defaultBinaryMessenger
+        .setMockMethodCallHandler(SystemChannels.platform, null));
+    return calls;
+  }
+
+  testWidgets('back from another tab returns home and never exits',
+      (tester) async {
+    await pumpApp(tester);
+    final exits = watchExit(tester);
+    await tester.tap(find.byIcon(Icons.timer_outlined).first);
+    await tester.pump(const Duration(milliseconds: 400));
+
+    await tester.binding.handlePopRoute();
+    await tester.pump(const Duration(milliseconds: 400));
+
+    expect(exits, isEmpty, reason: 'back on a tab must not close the app');
+  });
+
+  testWidgets('the first back on home warns and stays, the second leaves',
+      (tester) async {
+    await pumpApp(tester);
+    final exits = watchExit(tester);
+
+    await tester.binding.handlePopRoute();
+    await tester.pump(const Duration(milliseconds: 200));
+    expect(exits, isEmpty, reason: 'the first press must not close the app');
+    expect(find.text('Press back again to exit'), findsOneWidget);
+
+    await tester.binding.handlePopRoute();
+    await tester.pump(const Duration(milliseconds: 200));
+    expect(exits, isNotEmpty, reason: 'the second press inside 2s must leave');
+  });
+
+  test('the shell keeps the guard, the notice and the two-second window', () {
+    final source = File('lib/app.dart').readAsStringSync();
+    expect(source.contains('PopScope'), isTrue,
+        reason: 'the shell lost its PopScope');
+    expect(source.contains('canPop: false'), isTrue,
+        reason: 'the shell lets the route pop itself');
+    expect(source.contains("s.t('backToExit')"), isTrue,
+        reason: 'the first press no longer explains itself');
+    expect(source.contains('Duration(seconds: 2)'), isTrue,
+        reason: 'the two-second window is gone');
+  });
+}
