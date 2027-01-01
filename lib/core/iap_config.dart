@@ -2,12 +2,12 @@ import 'package:flutter/foundation.dart';
 
 /// What this app sells.
 ///
-/// A move is a few weeks of work and then a record people keep, so the offer is
-/// shaped like the job: a monthly for one move, a yearly that costs less than
-/// the competitors charge for the same job, and a one-time lifetime unlock for
-/// people who refuse to rent an app they will open twice. The discount offer
-/// behind the first paywall is a real product too, not a painted number: its
-/// price comes from the store like every other price on the screen.
+/// An air fryer app is used weekly, so the offer is shaped like a kitchen
+/// tool: a yearly that costs less than one takeaway, a monthly for people who
+/// want to try it through a move or a diet, and a lifetime unlock for the
+/// people who keep the app for years. The discount behind the first paywall is
+/// a real product too, not a painted number: its price comes from the store
+/// like every other price on the screen.
 ///
 /// The RevenueCat SDK key comes from the build (RC_ANDROID_KEY / RC_IOS_KEY,
 /// the same defines the rest of the fleet uses). No key in this file: an empty
@@ -40,11 +40,11 @@ class IapConfig {
   /// empty wall, and every one of them is labelled as the intended price until
   /// the store answers with the real one.
   static const Map<String, String> intendedPrices = {
-    yearly: r'$14.99 / year',
-    monthly: r'$3.99 / month',
-    lifetime: r'$24.99 once',
-    yearlyDiscount: r'$9.99 first year',
-    lifetimeDiscount: r'$19.99 once',
+    yearly: r'$12.99 / year',
+    monthly: r'$3.49 / month',
+    lifetime: r'$19.99 once',
+    yearlyDiscount: r'$8.99 first year',
+    lifetimeDiscount: r'$14.99 once',
   };
 
   static const String _androidDefine = String.fromEnvironment('RC_ANDROID_KEY');
@@ -56,7 +56,7 @@ class IapConfig {
   /// rather than in a secret so a release build cannot ship without it, which is
   /// exactly what the release preflight refuses to do. A define still wins, so
   /// a build can point at another project.
-  static const String _androidPublicKey = 'goog_PvALxJCSKVYPOlQWGFUNJxDotog';
+  static const String _androidPublicKey = '';
 
   static String get revenueCatApiKeyAndroid =>
       _androidDefine.trim().isNotEmpty ? _androidDefine.trim() : _androidPublicKey;

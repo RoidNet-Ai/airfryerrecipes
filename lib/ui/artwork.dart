@@ -17,6 +17,7 @@ IconData motifIcon(String motif) => switch (motif) {
       'gift' => Icons.card_giftcard,
       'rings' => Icons.favorite,
       'school' => Icons.school,
+      'fryer' => Icons.soup_kitchen,
       'home' => Icons.home_work,
       _ => Icons.auto_stories,
     };
