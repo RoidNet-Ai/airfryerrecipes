@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../core/billing.dart';
+import '../core/config/app_config.dart';
 import '../core/l10n.dart';
 import 'models.dart';
 import 'spec.dart';
@@ -102,7 +103,10 @@ class AppController extends ChangeNotifier {
   void _onPro() => notifyListeners();
 
   void _restore() {
-    language = _prefs.getString(_languageKey) ?? 'system';
+    final forced = AppConfig.forcedLanguage;
+    language = forced.isNotEmpty
+        ? forced
+        : (_prefs.getString(_languageKey) ?? 'system');
     units = _prefs.getString(_unitsKey) ?? 'C';
     favorites = (_prefs.getStringList(_favoritesKey) ?? const []).toSet();
     shopping = _decodeList(_prefs.getString(_shoppingKey))

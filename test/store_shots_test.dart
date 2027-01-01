@@ -1,0 +1,103 @@
+// Store capture harness: draws the app's own screens at store size and writes
+// PNGs. Run with:
+//   flutter test --dart-define=CAPTURE_MODE=true test/store_shots_test.dart
+// One file per screen per language, under store/captures/.
+import 'dart:convert';
+import 'dart:io';
+import 'dart:ui' as ui;
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'package:airfryerrecipes/app.dart';
+import 'package:airfryerrecipes/core/theme.dart';
+import 'package:airfryerrecipes/data/models.dart';
+import 'package:airfryerrecipes/data/store.dart';
+import 'package:airfryerrecipes/ui/cook_page.dart';
+import 'package:airfryerrecipes/ui/guides_page.dart';
+import 'package:airfryerrecipes/ui/home_page.dart';
+import 'package:airfryerrecipes/ui/recipe_page.dart';
+import 'package:airfryerrecipes/ui/recipes_page.dart';
+import 'package:airfryerrecipes/ui/settings_page.dart';
+import 'package:airfryerrecipes/ui/times_page.dart';
+import 'package:airfryerrecipes/ui/tools_page.dart';
+
+const double _width = 1080 / 3;
+const double _height = 1920 / 3;
+
+Future<void> _capture(WidgetTester tester, String name) async {
+  final boundary = tester.renderObject<RenderRepaintBoundary>(
+    find.byKey(const ValueKey('capture')),
+  );
+  final image = await boundary.toImage(pixelRatio: 3);
+  final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
+  final dir = Directory('store/captures');
+  if (!dir.existsSync()) dir.createSync(recursive: true);
+  File('${dir.path}/$name.png').writeAsBytesSync(bytes!.buffer.asUint8List());
+}
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  final pack = ContentPack.from(
+    jsonDecode(File('assets/content.json').readAsStringSync())
+        as Map<String, dynamic>,
+  );
+  final recipe = pack.recipes.firstWhere((r) => r.maxMinutes <= 20);
+
+  for (final lang in const ['en', 'ar']) {
+    testWidgets('capture $lang', (tester) async {
+      tester.view.physicalSize = const Size(_width * 3, _height * 3);
+      tester.view.devicePixelRatio = 3;
+      addTearDown(tester.view.reset);
+
+      SharedPreferences.setMockInitialValues({
+        'language': lang,
+        'favorites': [recipe.id],
+        'cooked': jsonEncode([
+          {'recipe': recipe.id, 'at': '2026-12-30T19:00:00', 'rating': 3},
+        ]),
+      });
+      final prefs = await SharedPreferences.getInstance();
+      final controller = AppController.forTest(pack, prefs);
+
+      Future<void> shot(String name, Widget page) async {
+        await tester.pumpWidget(
+          AppScope(
+            controller: controller,
+            child: MaterialApp(
+              debugShowCheckedModeBanner: false,
+              theme: AppTheme.build(controller.spec, Brightness.light,
+                  arabic: lang == 'ar'),
+              locale: Locale(lang),
+              supportedLocales: const [Locale('en'), Locale('ar')],
+              localizationsDelegates: GlobalMaterialLocalizations.delegates,
+              builder: (context, child) => Directionality(
+                textDirection:
+                    lang == 'ar' ? TextDirection.rtl : TextDirection.ltr,
+                child: RepaintBoundary(
+                  key: const ValueKey('capture'),
+                  child: child ?? const SizedBox.shrink(),
+                ),
+              ),
+              home: page,
+            ),
+          ),
+        );
+        await tester.pump(const Duration(milliseconds: 400));
+        while (tester.takeException() != null) {}
+        await _capture(tester, '${lang}_$name');
+      }
+
+      await shot('home', const HomePage());
+      await shot('recipes', const RecipesPage());
+      await shot('recipe', RecipePage(recipe: recipe));
+      await shot('cook', CookPage(recipe: recipe));
+      await shot('times', const TimesPage());
+      await shot('tools', const ToolsPage());
+      await shot('guides', const GuidesPage());
+      await shot('settings', const SettingsPage());
+    });
+  }
+}

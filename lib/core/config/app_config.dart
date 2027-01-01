@@ -5,6 +5,12 @@ class AppConfig {
 
   static const String packageName = 'com.roidnet.airfryerrecipes';
 
+  /// A build-time language override, used by the proof lane: two release
+  /// builds of the same code, one forced to English and one to Arabic, so the
+  /// emulator proves both languages on the exact build that ships. Empty in a
+  /// store build, where the person's own choice decides.
+  static const String forcedLanguage = String.fromEnvironment('APP_LANG');
+
   /// The package without its org prefix. Used for UTM tags and for the
   /// RevenueCat project name, so the three stay spelled the same way.
   static const String suffix = 'airfryerrecipes';
