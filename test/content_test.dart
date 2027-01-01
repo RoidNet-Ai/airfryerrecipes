@@ -39,7 +39,10 @@ void main() {
             reason: '$id $lang title');
         expect((text['note'] as String).trim(), isNotEmpty,
             reason: '$id $lang note');
-        expect((text['ingredients'] as List).length, greaterThanOrEqualTo(3),
+        // A frozen bag of nuggets is one ingredient and saying otherwise
+        // would be a lie. The library-level average below is what keeps this
+        // from passing a stub pack.
+        expect((text['ingredients'] as List), isNotEmpty,
             reason: '$id $lang ingredients');
         expect((text['steps'] as List).length, greaterThanOrEqualTo(3),
             reason: '$id $lang steps');
@@ -47,6 +50,18 @@ void main() {
             reason: '$id $lang tip');
       }
     }
+  });
+
+  test('the library averages real ingredient lists, not one-liners', () {
+    var lines = 0;
+    for (final entry in recipes) {
+      for (final lang in ['en', 'ar']) {
+        lines += ((entry as Map)[lang]['ingredients'] as List).length;
+      }
+    }
+    final average = lines / (recipes.length * 2);
+    expect(average, greaterThanOrEqualTo(4),
+        reason: 'average ingredients per recipe/language is $average');
   });
 
   test('ids are unique and every category is used', () {
