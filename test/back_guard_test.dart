@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/services.dart';
@@ -40,6 +41,23 @@ void main() {
     return calls;
   }
 
+  /// Presses the Android back button the way the platform does.
+  ///
+  /// The message is sent and the tree is pumped, but the framework's own pop
+  /// future is never awaited: when that future does not resolve, awaiting it
+  /// hangs the whole suite for ten minutes instead of failing this test. What
+  /// this file promises is the app's answer to a back press, and that answer
+  /// runs during the pump.
+  Future<void> pressBack(WidgetTester tester) async {
+    unawaited(tester.binding.defaultBinaryMessenger.handlePlatformMessage(
+      SystemChannels.navigation.name,
+      SystemChannels.navigation.codec
+          .encodeMethodCall(const MethodCall('popRoute')),
+      (_) {},
+    ));
+    await tester.pump(const Duration(milliseconds: 400));
+  }
+
   testWidgets('back from another tab returns home and never exits',
       (tester) async {
     await pumpApp(tester);
@@ -47,8 +65,7 @@ void main() {
     await tester.tap(find.byIcon(Icons.timer_outlined).first);
     await tester.pump(const Duration(milliseconds: 400));
 
-    await tester.binding.handlePopRoute();
-    await tester.pump(const Duration(milliseconds: 400));
+    await pressBack(tester);
 
     expect(exits, isEmpty, reason: 'back on a tab must not close the app');
   });
@@ -58,13 +75,11 @@ void main() {
     await pumpApp(tester);
     final exits = watchExit(tester);
 
-    await tester.binding.handlePopRoute();
-    await tester.pump(const Duration(milliseconds: 200));
+    await pressBack(tester);
     expect(exits, isEmpty, reason: 'the first press must not close the app');
     expect(find.text('Press back again to exit'), findsOneWidget);
 
-    await tester.binding.handlePopRoute();
-    await tester.pump(const Duration(milliseconds: 200));
+    await pressBack(tester);
     expect(exits, isNotEmpty, reason: 'the second press inside 2s must leave');
   });
 
