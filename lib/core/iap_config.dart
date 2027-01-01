@@ -56,11 +56,14 @@ class IapConfig {
   /// rather than in a secret so a release build cannot ship without it, which is
   /// exactly what the release preflight refuses to do. A define still wins, so
   /// a build can point at another project.
-  static const String _androidPublicKey = '';
+  static const String _androidPublicKey = 'goog_opRYkJJoccwecNlWeWXmrxZUVAL';
 
   static String get revenueCatApiKeyAndroid =>
       _androidDefine.trim().isNotEmpty ? _androidDefine.trim() : _androidPublicKey;
-  static String get revenueCatApiKeyIos => _iosDefine.trim();
+  static const String _iosPublicKey = 'appl_JrklriusolmrTEvlFaPZiCLFRNj';
+
+  static String get revenueCatApiKeyIos =>
+      _iosDefine.trim().isNotEmpty ? _iosDefine.trim() : _iosPublicKey;
 
   static String get revenueCatApiKey => defaultTargetPlatform == TargetPlatform.iOS
       ? revenueCatApiKeyIos
