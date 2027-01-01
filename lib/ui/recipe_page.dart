@@ -5,7 +5,6 @@ import '../core/theme.dart';
 import '../data/models.dart';
 import 'cook_page.dart';
 import 'paywall.dart';
-import 'recipes_page.dart';
 import 'widgets.dart';
 
 /// One recipe, read top to bottom: what it is, what it needs, what you do,

@@ -2,7 +2,6 @@ import 'package:material_ui/material_ui.dart';
 
 import '../app.dart';
 import '../core/theme.dart';
-import '../data/models.dart';
 import 'recipes_page.dart' show categoryIcon;
 import 'widgets.dart';
 

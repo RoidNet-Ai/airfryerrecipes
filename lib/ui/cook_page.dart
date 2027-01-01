@@ -6,7 +6,6 @@ import '../app.dart';
 import '../core/ads/ad_flow.dart';
 import '../core/theme.dart';
 import '../data/models.dart';
-import 'widgets.dart';
 
 /// Cooking mode: one step per screen, large type, and a timer that is part of
 /// the step rather than a separate app.
@@ -132,10 +131,11 @@ class _CookPageState extends State<CookPage> {
     return Scaffold(
       appBar: AppBar(
         title: Text(widget.recipe.text(c.arabic).title, maxLines: 1),
-        leading: IconButton(
-          icon: const Icon(Icons.close),
+        leading: TextButton(
           onPressed: () => Navigator.of(context).pop(),
+          child: Text(s.t('close')),
         ),
+        leadingWidth: 92,
       ),
       body: SafeArea(
         child: Column(

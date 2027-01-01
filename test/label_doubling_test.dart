@@ -244,7 +244,7 @@ Widget _host(Widget page, AppController controller, String lang) {
         textDirection: lang == 'ar' ? TextDirection.rtl : TextDirection.ltr,
         child: child ?? const SizedBox.shrink(),
       ),
-      home: page,
+      home: Scaffold(body: page),
     ),
   );
 }

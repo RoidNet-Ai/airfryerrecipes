@@ -1,74 +1,416 @@
 [
- {"id":"eggs-baked","cat":"breakfast","tempC":170,"minutes":8,"timeMax":11,"serves":2,"preheat":true,"shake":false,"tags":["quick","vegetarian"],
-  "en":{"title":"Baked Eggs in Ramekins","note":"Set whites, runny yolks, no pan.",
-   "ingredients":["4 eggs","2 tbsp cream","2 tsp butter","1/4 tsp salt","1/4 tsp black pepper","1 tbsp chives"],
-   "steps":["Butter two ramekins that fit the basket.","Crack two eggs into each and pour a tablespoon of cream over.","Heat the air fryer to 170 C for 3 minutes.","Cook 8 to 11 minutes, checking at 8.","Season and add chives."],
-   "tip":"Ramekins, not a flat dish: the walls keep the whites from spreading thin and setting hard."},
-  "ar":{"title":"بيض مخبوز في أطباق صغيرة","note":"بياض متماسك وصفار سائل بلا مقلاة.",
-   "ingredients":["4 بيضات","2 ملعقة كبيرة كريمة","2 ملعقة صغيرة زبدة","1/4 ملعقة صغيرة ملح","1/4 ملعقة صغيرة فلفل أسود","1 ملعقة كبيرة ثوم معمر"],
-   "steps":["ادهن طبقين صغيرين يدخلان السلة بالزبدة.","اكسر بيضتين في كل طبق واسكب ملعقة كريمة فوقهما.","سخن القلاية على 170 درجة لمدة 3 دقائق.","اطبخ 8 إلى 11 دقيقة مع فحص عند 8.","تبل وأضف الثوم المعمر."],
-   "tip":"أطباق صغيرة لا طبق مسطح: الحواف تمنع البياض من الانتشار والتماسك القاسي."}},
- {"id":"french-toast","cat":"breakfast","tempC":180,"minutes":9,"timeMax":12,"serves":3,"preheat":true,"shake":false,"tags":["family","sweet"],
-  "en":{"title":"French Toast","note":"Golden outside, custardy inside.",
-   "ingredients":["6 slices bread, a day old","2 eggs","150 ml milk","1 tbsp sugar","1/2 tsp cinnamon","1 tsp butter, melted"],
-   "steps":["Whisk the eggs, milk, sugar and cinnamon.","Dip each slice for 20 seconds a side; do not soak it.","Brush the basket with melted butter.","Heat the air fryer to 180 C.","Cook 5 minutes, turn, then 4 to 7 minutes more."],
-   "tip":"Day-old bread is the point. Fresh bread falls apart and soaks up too much custard."},
-  "ar":{"title":"خبز فرنسي محمص","note":"ذهبي من الخارج وطري كالكاسترد من الداخل.",
-   "ingredients":["6 شرائح خبز عمرها يوم","2 بيضة","150 مل حليب","1 ملعقة كبيرة سكر","1/2 ملعقة صغيرة قرفة","1 ملعقة صغيرة زبدة مذابة"],
-   "steps":["اخفق البيض والحليب والسكر والقرفة.","اغمس كل شريحة 20 ثانية لكل وجه بلا نقع.","ادهن السلة بالزبدة المذابة.","سخن القلاية على 180 درجة.","اطبخ 5 دقائق ثم اقلب واطبخ 4 إلى 7 دقائق أخرى."],
-   "tip":"خبز اليوم السابق هو المقصود. الخبز الطازج يتفتت ويمتص كاسترد أكثر من اللازم."}},
- {"id":"bacon","cat":"breakfast","tempC":180,"minutes":8,"timeMax":10,"serves":3,"preheat":false,"shake":false,"tags":["quick","family"],
-  "en":{"title":"Bacon","note":"Flat, crisp strips without the splatter.",
-   "ingredients":["8 rashers bacon"],
-   "steps":["Lay the rashers in a single layer, not overlapping.","Set the air fryer to 180 C without preheating.","Cook 5 minutes, then check.","Turn and cook 3 to 5 minutes more depending on thickness.","Drain on kitchen paper."],
-   "tip":"No preheat for bacon: it renders slowly from a cold start and stays flat instead of curling."},
-  "ar":{"title":"لحم مقدد","note":"شرائح مسطحة ومقرمشة بلا تناثر.",
-   "ingredients":["8 شرائح لحم مقدد"],
-   "steps":["رتب الشرائح في طبقة واحدة بلا تراكب.","اضبط القلاية على 180 درجة بلا تسخين مسبق.","اطبخ 5 دقائق ثم افحص.","اقلب واطبخ 3 إلى 5 دقائق أخرى حسب السماكة.","ضعها على منديل لتتخلص من الدهن."],
-   "tip":"بلا تسخين مسبق للحم المقدد: يذوب دهنه ببطء من البداية الباردة ويبقى مسطحًا بدل أن يتجعد."}},
- {"id":"breakfast-potatoes","cat":"breakfast","tempC":190,"minutes":16,"timeMax":20,"serves":3,"preheat":true,"shake":true,"tags":["family","vegetarian"],
-  "en":{"title":"Breakfast Potatoes","note":"Diced potato with pepper and onion.",
-   "ingredients":["500 g potatoes, diced 1.5 cm","1/2 onion, diced","1/2 green pepper, diced","1 tbsp oil","1/2 tsp salt","1/2 tsp paprika"],
-   "steps":["Toss everything together in a bowl.","Heat the air fryer to 190 C.","Cook 16 to 20 minutes, shaking every 5 minutes.","Season again out of the basket."],
-   "tip":"Dice small and even. A 1.5 cm dice cooks through in the same time the outside browns."},
-  "ar":{"title":"بطاطس الفطور","note":"مكعبات بطاطس مع فلفل وبصل.",
-   "ingredients":["500 غ بطاطس مكعبات 1.5 سم","1/2 بصلة مكعبات","1/2 فلفل أخضر مكعبات","1 ملعقة كبيرة زيت","1/2 ملعقة صغيرة ملح","1/2 ملعقة صغيرة بابريكا"],
-   "steps":["قلب كل المكونات في وعاء.","سخن القلاية على 190 درجة.","اطبخ 16 إلى 20 دقيقة مع رج كل 5 دقائق.","تبل مرة أخرى بعد الإخراج."],
-   "tip":"قطع المكعبات صغيرة ومتساوية. مكعب 1.5 سم ينضج في نفس وقت تحمر السطح."}},
- {"id":"shakshuka-style-eggs","cat":"breakfast","tempC":170,"minutes":12,"timeMax":15,"serves":2,"preheat":true,"shake":false,"tags":["middle-eastern","vegetarian"],
-  "en":{"title":"Eggs in Tomato","note":"A shakshuka base baked in a dish in the basket.",
-   "ingredients":["4 eggs","250 ml tomato passata","1/2 onion, chopped","1/2 tsp cumin","1/2 tsp paprika","1/2 tsp salt","1 tbsp olive oil"],
-   "steps":["Cook the onion in the oil for 2 minutes in a pan, then add the passata and spices and simmer 3 minutes.","Pour into a dish that fits the basket and make four wells.","Crack an egg into each well.","Heat the air fryer to 170 C and cook 12 to 15 minutes.","Cover with foil for the first 8 minutes so the yolks stay soft."],
-   "tip":"The sauce must be hot before the eggs go in, or the whites set before the tomato is ready."},
-  "ar":{"title":"بيض بالطماطم","note":"قاعدة شكشوكة تُخبز في طبق داخل السلة.",
-   "ingredients":["4 بيضات","250 مل صلصة طماطم","1/2 بصلة مفرومة","1/2 ملعقة صغيرة كمون","1/2 ملعقة صغيرة بابريكا","1/2 ملعقة صغيرة ملح","1 ملعقة كبيرة زيت زيتون"],
-   "steps":["اطبخ البصل في الزيت دقيقتين في مقلاة ثم أضف الصلصة والبهارات واتركها 3 دقائق.","اسكبها في طبق يدخل السلة واعمل أربع حفر.","اكسر بيضة في كل حفرة.","سخن القلاية على 170 درجة واطبخ 12 إلى 15 دقيقة.","غطِ بورق قصدير أول 8 دقائق ليبقى الصفار طريًا."],
-   "tip":"الصلصة يجب أن تكون ساخنة قبل إضافة البيض، وإلا تماسك البياض قبل أن تجهز الطماطم."}},
- {"id":"croissant-warm","cat":"breakfast","tempC":160,"minutes":5,"timeMax":7,"serves":2,"preheat":false,"shake":false,"tags":["quick","sweet"],
-  "en":{"title":"Warm Croissants","note":"Bakery-fresh in five minutes.",
-   "ingredients":["2 croissants"],
-   "steps":["Set the air fryer to 160 C, no preheat.","Put the croissants in, not touching.","Cook 5 to 7 minutes until the outside is crisp and the inside warm.","Rest 1 minute before eating."],
-   "tip":"160 C, not 190: a croissant browns long before it is warm in the middle at higher heat."},
-  "ar":{"title":"كرواسون دافئ","note":"طازج كالمخبز في خمس دقائق.",
-   "ingredients":["2 كرواسون"],
-   "steps":["اضبط القلاية على 160 درجة بلا تسخين مسبق.","ضع الكرواسون بلا تلامس.","اطبخ 5 إلى 7 دقائق حتى يصبح الخارج مقرمشًا والداخل دافئًا.","اتركه دقيقة قبل الأكل."],
-   "tip":"160 درجة لا 190: الكرواسون يتحمر قبل أن يسخن وسطه على حرارة أعلى."}},
- {"id":"oat-baked","cat":"breakfast","tempC":170,"minutes":18,"timeMax":22,"serves":4,"preheat":true,"shake":false,"tags":["meal-prep","vegetarian"],
-  "en":{"title":"Baked Oats","note":"A breakfast you can cut into squares for the week.",
-   "ingredients":["200 g rolled oats","1 banana, mashed","2 eggs","250 ml milk","2 tbsp honey","1 tsp baking powder","1/2 tsp cinnamon","50 g walnuts"],
-   "steps":["Mix everything except the walnuts.","Pour into a lined dish that fits the basket.","Scatter the walnuts on top.","Heat the air fryer to 170 C and cook 18 to 22 minutes.","Cool 10 minutes before cutting."],
-   "tip":"Line the dish, not just grease it: oats stick harder than cake."},
-  "ar":{"title":"شوفان مخبوز","note":"فطور يمكن تقطيعه مربعات للأسبوع.",
-   "ingredients":["200 غ شوفان","1 موزة مهروسة","2 بيضة","250 مل حليب","2 ملعقة كبيرة عسل","1 ملعقة صغيرة بيكنج باودر","1/2 ملعقة صغيرة قرفة","50 غ جوز"],
-   "steps":["اخلط كل المكونات ما عدا الجوز.","اسكب في طبق مبطن بورق يدخل السلة.","رش الجوز على الوجه.","سخن القلاية على 170 درجة واطبخ 18 إلى 22 دقيقة.","اتركه يبرد 10 دقائق قبل التقطيع."],
-   "tip":"بطن الطبق بالورق لا بالدهن فقط: الشوفان يلتصق أكثر من الكيك."}},
- {"id":"avocado-egg-boat","cat":"breakfast","tempC":170,"minutes":10,"timeMax":13,"serves":2,"preheat":true,"shake":false,"tags":["quick","low-carb"],
-  "en":{"title":"Egg in Avocado","note":"Two halves, two eggs, ten minutes.",
-   "ingredients":["1 avocado, halved and stoned","2 small eggs","1/4 tsp salt","1/4 tsp chilli flakes","1 tsp lemon juice"],
-   "steps":["Scoop a little flesh out of each half so the egg fits.","Sit the halves in the basket cut side up, wedged so they stay level.","Crack a small egg into each.","Heat the air fryer to 170 C and cook 10 to 13 minutes.","Season, add chilli and lemon."],
-   "tip":"Use small eggs. A large egg overflows the hollow and runs into the basket."},
-  "ar":{"title":"بيض في الأفوكادو","note":"نصفان وبيضتان وعشر دقائق.",
-   "ingredients":["1 أفوكادو مقطع نصفين ومنزوع النواة","2 بيضة صغيرة","1/4 ملعقة صغيرة ملح","1/4 ملعقة صغيرة رقائق فلفل","1 ملعقة صغيرة عصير ليمون"],
-   "steps":["أخرج قليلًا من اللب من كل نصف ليتسع للبيضة.","ضع الأنصاف في السلة بقطعها للأعلى مع تثبيتها لتستقر.","اكسر بيضة صغيرة في كل نصف.","سخن القلاية على 170 درجة واطبخ 10 إلى 13 دقيقة.","تبل وأضف الفلفل والليمون."],
-   "tip":"استخدم بيضًا صغيرًا. البيضة الكبيرة تفيض من التجويف وتسيل في السلة."}}
+ {
+  "id": "eggs-baked",
+  "cat": "breakfast",
+  "tempC": 170,
+  "minutes": 8,
+  "timeMax": 11,
+  "serves": 2,
+  "preheat": true,
+  "shake": false,
+  "tags": [
+   "quick",
+   "vegetarian"
+  ],
+  "en": {
+   "title": "Baked Eggs in Ramekins",
+   "note": "Set whites, runny yolks, no pan.",
+   "ingredients": [
+    "4 eggs",
+    "2 tbsp cream",
+    "2 tsp butter",
+    "1/4 tsp salt",
+    "1/4 tsp black pepper",
+    "1 tbsp chives"
+   ],
+   "steps": [
+    "Butter two ramekins that fit the basket.",
+    "Crack two eggs into each and pour a tablespoon of cream over.",
+    "Heat the air fryer to 170 C for 3 minutes.",
+    "Cook 8 to 11 minutes, checking at 8.",
+    "Season and add chives."
+   ],
+   "tip": "Ramekins, not a flat dish: the walls keep the whites from spreading thin and setting hard."
+  },
+  "ar": {
+   "title": "بيض مخبوز في أطباق صغيرة",
+   "note": "بياض متماسك وصفار سائل بلا مقلاة.",
+   "ingredients": [
+    "4 بيضات",
+    "2 ملعقة كبيرة كريمة",
+    "2 ملعقة صغيرة زبدة",
+    "1/4 ملعقة صغيرة ملح",
+    "1/4 ملعقة صغيرة فلفل أسود",
+    "1 ملعقة كبيرة ثوم معمر"
+   ],
+   "steps": [
+    "ادهن طبقين صغيرين يدخلان السلة بالزبدة.",
+    "اكسر بيضتين في كل طبق واسكب ملعقة كريمة فوقهما.",
+    "سخن القلاية على 170 درجة لمدة 3 دقائق.",
+    "اطبخ 8 إلى 11 دقيقة مع فحص عند 8.",
+    "تبل وأضف الثوم المعمر."
+   ],
+   "tip": "أطباق صغيرة لا طبق مسطح: الحواف تمنع البياض من الانتشار والتماسك القاسي."
+  }
+ },
+ {
+  "id": "french-toast",
+  "cat": "breakfast",
+  "tempC": 180,
+  "minutes": 9,
+  "timeMax": 12,
+  "serves": 3,
+  "preheat": true,
+  "shake": false,
+  "tags": [
+   "family",
+   "sweet"
+  ],
+  "en": {
+   "title": "French Toast",
+   "note": "Golden outside, custardy inside.",
+   "ingredients": [
+    "6 slices bread, a day old",
+    "2 eggs",
+    "150 ml milk",
+    "1 tbsp sugar",
+    "1/2 tsp cinnamon",
+    "1 tsp butter, melted"
+   ],
+   "steps": [
+    "Whisk the eggs, milk, sugar and cinnamon.",
+    "Dip each slice for 20 seconds a side; do not soak it.",
+    "Brush the basket with melted butter.",
+    "Heat the air fryer to 180 C.",
+    "Cook 5 minutes, turn, then 4 to 7 minutes more."
+   ],
+   "tip": "Day-old bread is the point. Fresh bread falls apart and soaks up too much custard."
+  },
+  "ar": {
+   "title": "خبز فرنسي محمص",
+   "note": "ذهبي من الخارج وطري كالكاسترد من الداخل.",
+   "ingredients": [
+    "6 شرائح خبز عمرها يوم",
+    "2 بيضة",
+    "150 مل حليب",
+    "1 ملعقة كبيرة سكر",
+    "1/2 ملعقة صغيرة قرفة",
+    "1 ملعقة صغيرة زبدة مذابة"
+   ],
+   "steps": [
+    "اخفق البيض والحليب والسكر والقرفة.",
+    "اغمس كل شريحة 20 ثانية لكل وجه بلا نقع.",
+    "ادهن السلة بالزبدة المذابة.",
+    "سخن القلاية على 180 درجة.",
+    "اطبخ 5 دقائق ثم اقلب واطبخ 4 إلى 7 دقائق أخرى."
+   ],
+   "tip": "خبز اليوم السابق هو المقصود. الخبز الطازج يتفتت ويمتص كاسترد أكثر من اللازم."
+  }
+ },
+ {
+  "id": "bacon",
+  "cat": "breakfast",
+  "tempC": 180,
+  "minutes": 8,
+  "timeMax": 10,
+  "serves": 3,
+  "preheat": false,
+  "shake": false,
+  "tags": [
+   "quick",
+   "family"
+  ],
+  "en": {
+   "title": "Bacon",
+   "note": "Flat, crisp strips without the splatter.",
+   "ingredients": [
+    "8 rashers bacon",
+    "A pinch of black pepper, optional"
+   ],
+   "steps": [
+    "Lay the rashers in a single layer, not overlapping.",
+    "Set the air fryer to 180 C without preheating.",
+    "Cook 5 minutes, then check.",
+    "Turn and cook 3 to 5 minutes more depending on thickness.",
+    "Drain on kitchen paper."
+   ],
+   "tip": "No preheat for bacon: it renders slowly from a cold start and stays flat instead of curling."
+  },
+  "ar": {
+   "title": "لحم مقدد",
+   "note": "شرائح مسطحة ومقرمشة بلا تناثر.",
+   "ingredients": [
+    "8 شرائح لحم مقدد",
+    "رشة فلفل أسود اختياري"
+   ],
+   "steps": [
+    "رتب الشرائح في طبقة واحدة بلا تراكب.",
+    "اضبط القلاية على 180 درجة بلا تسخين مسبق.",
+    "اطبخ 5 دقائق ثم افحص.",
+    "اقلب واطبخ 3 إلى 5 دقائق أخرى حسب السماكة.",
+    "ضعها على منديل لتتخلص من الدهن."
+   ],
+   "tip": "بلا تسخين مسبق للحم المقدد: يذوب دهنه ببطء من البداية الباردة ويبقى مسطحًا بدل أن يتجعد."
+  }
+ },
+ {
+  "id": "breakfast-potatoes",
+  "cat": "breakfast",
+  "tempC": 190,
+  "minutes": 16,
+  "timeMax": 20,
+  "serves": 3,
+  "preheat": true,
+  "shake": true,
+  "tags": [
+   "family",
+   "vegetarian"
+  ],
+  "en": {
+   "title": "Breakfast Potatoes",
+   "note": "Diced potato with pepper and onion.",
+   "ingredients": [
+    "500 g potatoes, diced 1.5 cm",
+    "1/2 onion, diced",
+    "1/2 green pepper, diced",
+    "1 tbsp oil",
+    "1/2 tsp salt",
+    "1/2 tsp paprika"
+   ],
+   "steps": [
+    "Toss everything together in a bowl.",
+    "Heat the air fryer to 190 C.",
+    "Cook 16 to 20 minutes, shaking every 5 minutes.",
+    "Season again out of the basket."
+   ],
+   "tip": "Dice small and even. A 1.5 cm dice cooks through in the same time the outside browns."
+  },
+  "ar": {
+   "title": "بطاطس الفطور",
+   "note": "مكعبات بطاطس مع فلفل وبصل.",
+   "ingredients": [
+    "500 غ بطاطس مكعبات 1.5 سم",
+    "1/2 بصلة مكعبات",
+    "1/2 فلفل أخضر مكعبات",
+    "1 ملعقة كبيرة زيت",
+    "1/2 ملعقة صغيرة ملح",
+    "1/2 ملعقة صغيرة بابريكا"
+   ],
+   "steps": [
+    "قلب كل المكونات في وعاء.",
+    "سخن القلاية على 190 درجة.",
+    "اطبخ 16 إلى 20 دقيقة مع رج كل 5 دقائق.",
+    "تبل مرة أخرى بعد الإخراج."
+   ],
+   "tip": "قطع المكعبات صغيرة ومتساوية. مكعب 1.5 سم ينضج في نفس وقت تحمر السطح."
+  }
+ },
+ {
+  "id": "shakshuka-style-eggs",
+  "cat": "breakfast",
+  "tempC": 170,
+  "minutes": 12,
+  "timeMax": 15,
+  "serves": 2,
+  "preheat": true,
+  "shake": false,
+  "tags": [
+   "middle-eastern",
+   "vegetarian"
+  ],
+  "en": {
+   "title": "Eggs in Tomato",
+   "note": "A shakshuka base baked in a dish in the basket.",
+   "ingredients": [
+    "4 eggs",
+    "250 ml tomato passata",
+    "1/2 onion, chopped",
+    "1/2 tsp cumin",
+    "1/2 tsp paprika",
+    "1/2 tsp salt",
+    "1 tbsp olive oil"
+   ],
+   "steps": [
+    "Cook the onion in the oil for 2 minutes in a pan, then add the passata and spices and simmer 3 minutes.",
+    "Pour into a dish that fits the basket and make four wells.",
+    "Crack an egg into each well.",
+    "Heat the air fryer to 170 C and cook 12 to 15 minutes.",
+    "Cover with foil for the first 8 minutes so the yolks stay soft."
+   ],
+   "tip": "The sauce must be hot before the eggs go in, or the whites set before the tomato is ready."
+  },
+  "ar": {
+   "title": "بيض بالطماطم",
+   "note": "قاعدة شكشوكة تُخبز في طبق داخل السلة.",
+   "ingredients": [
+    "4 بيضات",
+    "250 مل صلصة طماطم",
+    "1/2 بصلة مفرومة",
+    "1/2 ملعقة صغيرة كمون",
+    "1/2 ملعقة صغيرة بابريكا",
+    "1/2 ملعقة صغيرة ملح",
+    "1 ملعقة كبيرة زيت زيتون"
+   ],
+   "steps": [
+    "اطبخ البصل في الزيت دقيقتين في مقلاة ثم أضف الصلصة والبهارات واتركها 3 دقائق.",
+    "اسكبها في طبق يدخل السلة واعمل أربع حفر.",
+    "اكسر بيضة في كل حفرة.",
+    "سخن القلاية على 170 درجة واطبخ 12 إلى 15 دقيقة.",
+    "غطِ بورق قصدير أول 8 دقائق ليبقى الصفار طريًا."
+   ],
+   "tip": "الصلصة يجب أن تكون ساخنة قبل إضافة البيض، وإلا تماسك البياض قبل أن تجهز الطماطم."
+  }
+ },
+ {
+  "id": "croissant-warm",
+  "cat": "breakfast",
+  "tempC": 160,
+  "minutes": 5,
+  "timeMax": 7,
+  "serves": 2,
+  "preheat": false,
+  "shake": false,
+  "tags": [
+   "quick",
+   "sweet"
+  ],
+  "en": {
+   "title": "Warm Croissants",
+   "note": "Bakery-fresh in five minutes.",
+   "ingredients": [
+    "2 croissants"
+   ],
+   "steps": [
+    "Set the air fryer to 160 C, no preheat.",
+    "Put the croissants in, not touching.",
+    "Cook 5 to 7 minutes until the outside is crisp and the inside warm.",
+    "Rest 1 minute before eating."
+   ],
+   "tip": "160 C, not 190: a croissant browns long before it is warm in the middle at higher heat."
+  },
+  "ar": {
+   "title": "كرواسون دافئ",
+   "note": "طازج كالمخبز في خمس دقائق.",
+   "ingredients": [
+    "2 كرواسون"
+   ],
+   "steps": [
+    "اضبط القلاية على 160 درجة بلا تسخين مسبق.",
+    "ضع الكرواسون بلا تلامس.",
+    "اطبخ 5 إلى 7 دقائق حتى يصبح الخارج مقرمشًا والداخل دافئًا.",
+    "اتركه دقيقة قبل الأكل."
+   ],
+   "tip": "160 درجة لا 190: الكرواسون يتحمر قبل أن يسخن وسطه على حرارة أعلى."
+  }
+ },
+ {
+  "id": "oat-baked",
+  "cat": "breakfast",
+  "tempC": 170,
+  "minutes": 18,
+  "timeMax": 22,
+  "serves": 4,
+  "preheat": true,
+  "shake": false,
+  "tags": [
+   "meal-prep",
+   "vegetarian"
+  ],
+  "en": {
+   "title": "Baked Oats",
+   "note": "A breakfast you can cut into squares for the week.",
+   "ingredients": [
+    "200 g rolled oats",
+    "1 banana, mashed",
+    "2 eggs",
+    "250 ml milk",
+    "2 tbsp honey",
+    "1 tsp baking powder",
+    "1/2 tsp cinnamon",
+    "50 g walnuts"
+   ],
+   "steps": [
+    "Mix everything except the walnuts.",
+    "Pour into a lined dish that fits the basket.",
+    "Scatter the walnuts on top.",
+    "Heat the air fryer to 170 C and cook 18 to 22 minutes.",
+    "Cool 10 minutes before cutting."
+   ],
+   "tip": "Line the dish, not just grease it: oats stick harder than cake."
+  },
+  "ar": {
+   "title": "شوفان مخبوز",
+   "note": "فطور يمكن تقطيعه مربعات للأسبوع.",
+   "ingredients": [
+    "200 غ شوفان",
+    "1 موزة مهروسة",
+    "2 بيضة",
+    "250 مل حليب",
+    "2 ملعقة كبيرة عسل",
+    "1 ملعقة صغيرة بيكنج باودر",
+    "1/2 ملعقة صغيرة قرفة",
+    "50 غ جوز"
+   ],
+   "steps": [
+    "اخلط كل المكونات ما عدا الجوز.",
+    "اسكب في طبق مبطن بورق يدخل السلة.",
+    "رش الجوز على الوجه.",
+    "سخن القلاية على 170 درجة واطبخ 18 إلى 22 دقيقة.",
+    "اتركه يبرد 10 دقائق قبل التقطيع."
+   ],
+   "tip": "بطن الطبق بالورق لا بالدهن فقط: الشوفان يلتصق أكثر من الكيك."
+  }
+ },
+ {
+  "id": "avocado-egg-boat",
+  "cat": "breakfast",
+  "tempC": 170,
+  "minutes": 10,
+  "timeMax": 13,
+  "serves": 2,
+  "preheat": true,
+  "shake": false,
+  "tags": [
+   "quick",
+   "low-carb"
+  ],
+  "en": {
+   "title": "Egg in Avocado",
+   "note": "Two halves, two eggs, ten minutes.",
+   "ingredients": [
+    "1 avocado, halved and stoned",
+    "2 small eggs",
+    "1/4 tsp salt",
+    "1/4 tsp chilli flakes",
+    "1 tsp lemon juice"
+   ],
+   "steps": [
+    "Scoop a little flesh out of each half so the egg fits.",
+    "Sit the halves in the basket cut side up, wedged so they stay level.",
+    "Crack a small egg into each.",
+    "Heat the air fryer to 170 C and cook 10 to 13 minutes.",
+    "Season, add chilli and lemon."
+   ],
+   "tip": "Use small eggs. A large egg overflows the hollow and runs into the basket."
+  },
+  "ar": {
+   "title": "بيض في الأفوكادو",
+   "note": "نصفان وبيضتان وعشر دقائق.",
+   "ingredients": [
+    "1 أفوكادو مقطع نصفين ومنزوع النواة",
+    "2 بيضة صغيرة",
+    "1/4 ملعقة صغيرة ملح",
+    "1/4 ملعقة صغيرة رقائق فلفل",
+    "1 ملعقة صغيرة عصير ليمون"
+   ],
+   "steps": [
+    "أخرج قليلًا من اللب من كل نصف ليتسع للبيضة.",
+    "ضع الأنصاف في السلة بقطعها للأعلى مع تثبيتها لتستقر.",
+    "اكسر بيضة صغيرة في كل نصف.",
+    "سخن القلاية على 170 درجة واطبخ 10 إلى 13 دقيقة.",
+    "تبل وأضف الفلفل والليمون."
+   ],
+   "tip": "استخدم بيضًا صغيرًا. البيضة الكبيرة تفيض من التجويف وتسيل في السلة."
+  }
+ }
 ]
