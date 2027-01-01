@@ -51,7 +51,7 @@ class RecipePage extends StatelessWidget {
               children: [
                 Figure(
                   value: c.temp(recipe.tempC),
-                  label: s.t('tabTimes'),
+                  label: s.t('temperature'),
                   icon: Icons.thermostat,
                 ),
                 Figure(
