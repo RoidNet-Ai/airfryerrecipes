@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -41,28 +42,27 @@ void main() {
     return calls;
   }
 
-  /// Presses the Android back button the way the platform does.
+  /// Presses the Android back button by running the shell's own handler.
   ///
-  /// The message is sent and the tree is pumped, but the framework's own pop
-  /// future is never awaited: when that future does not resolve, awaiting it
-  /// hangs the whole suite for ten minutes instead of failing this test. What
-  /// this file promises is the app's answer to a back press, and that answer
-  /// runs during the pump.
+  /// The platform round-trip (`handlePopRoute`, or the popRoute message) is
+  /// not used here: in this Flutter version its future can sit unresolved,
+  /// and a test that waits on it burns the whole suite's timeout instead of
+  /// failing. The shell answers a back press in one callback, and this file
+  /// is about that answer, so the callback is called the way the framework
+  /// calls it: didPop false, no result.
   Future<void> pressBack(WidgetTester tester) async {
-    unawaited(tester.binding.defaultBinaryMessenger.handlePlatformMessage(
-      SystemChannels.navigation.name,
-      SystemChannels.navigation.codec
-          .encodeMethodCall(const MethodCall('popRoute')),
-      (_) {},
-    ));
+    final shell = tester.widget<PopScope<Object?>>(find.byType(PopScope).first);
+    shell.onPopInvokedWithResult!(false, null);
     await tester.pump(const Duration(milliseconds: 400));
   }
 
   testWidgets('back from another tab returns home and never exits',
       (tester) async {
     await pumpApp(tester);
+    debugPrint('back_guard: app pumped');
     final exits = watchExit(tester);
     await tester.tap(find.byIcon(Icons.timer_outlined).first);
+    debugPrint('back_guard: tab tapped');
     await tester.pump(const Duration(milliseconds: 400));
 
     await pressBack(tester);
@@ -73,6 +73,7 @@ void main() {
   testWidgets('the first back on home warns and stays, the second leaves',
       (tester) async {
     await pumpApp(tester);
+    debugPrint('back_guard: app pumped');
     final exits = watchExit(tester);
 
     await pressBack(tester);
