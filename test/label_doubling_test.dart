@@ -28,9 +28,25 @@
 // failed with SETTINGS-over-Settings, CALCULATORS-over-Calculators, "6 records"
 // twice and the Arabic equivalents; on the fix it passed. A check added green
 // has not been shown to catch anything.
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+import 'package:airfryerrecipes/app.dart';
+import 'package:airfryerrecipes/core/theme.dart';
+import 'package:airfryerrecipes/data/models.dart';
+import 'package:airfryerrecipes/data/store.dart';
+import 'package:airfryerrecipes/ui/cook_page.dart';
+import 'package:airfryerrecipes/ui/guides_page.dart';
+import 'package:airfryerrecipes/ui/home_page.dart';
+import 'package:airfryerrecipes/ui/recipe_page.dart';
+import 'package:airfryerrecipes/ui/recipes_page.dart';
+import 'package:airfryerrecipes/ui/settings_page.dart';
+import 'package:airfryerrecipes/ui/times_page.dart';
+import 'package:airfryerrecipes/ui/tools_page.dart';
 
 // APP WIRING. Replace this block with the app's own imports. Two shapes exist
 // in the fleet; pick the one the app is and delete the other.
@@ -214,23 +230,31 @@ Future<List<String>> _sweep(WidgetTester tester, String screen,
   return problems;
 }
 
-Widget _host(Widget page, String lang) {
-  return MaterialApp(
-    debugShowCheckedModeBanner: false,
-    theme: buildTheme(spec),
-    locale: Locale(lang),
-    supportedLocales: const [Locale('en'), Locale('ar')],
-    localizationsDelegates: GlobalMaterialLocalizations.delegates,
-    builder: (context, child) => Directionality(
-      textDirection: lang == 'ar' ? TextDirection.rtl : TextDirection.ltr,
-      child: child ?? const SizedBox.shrink(),
+Widget _host(Widget page, AppController controller, String lang) {
+  return AppScope(
+    controller: controller,
+    child: MaterialApp(
+      debugShowCheckedModeBanner: false,
+      theme: AppTheme.build(controller.spec, Brightness.light,
+          arabic: lang == 'ar'),
+      locale: Locale(lang),
+      supportedLocales: const [Locale('en'), Locale('ar')],
+      localizationsDelegates: GlobalMaterialLocalizations.delegates,
+      builder: (context, child) => Directionality(
+        textDirection: lang == 'ar' ? TextDirection.rtl : TextDirection.ltr,
+        child: child ?? const SizedBox.shrink(),
+      ),
+      home: page,
     ),
-    home: page,
   );
 }
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+
+  final raw = File('assets/content.json').readAsStringSync();
+  final pack = ContentPack.from(jsonDecode(raw) as Map<String, dynamic>);
+  final recipe = pack.recipes.first;
 
   for (final lang in const ['en', 'ar']) {
     testWidgets('no label repeats its title ($lang)', (tester) async {
@@ -238,19 +262,25 @@ void main() {
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
 
-      // ignore: invalid_use_of_visible_for_testing_member
-      SharedPreferences.setMockInitialValues({'onboarded': true, 'locale': lang});
-      final state = AppState();
-      await state.load();
+      SharedPreferences.setMockInitialValues({'language': lang});
+      final prefs = await SharedPreferences.getInstance();
+      final controller = AppController.forTest(pack, prefs);
 
       final pages = <String, Widget Function()>{
-        'home': () => HomePage(state: state),
-        // ... every screen the app can open, including pushed pages ...
+        'home': () => const HomePage(),
+        'recipes': () => const RecipesPage(),
+        'times': () => const TimesPage(),
+        'tools': () => const ToolsPage(),
+        'settings': () => const SettingsPage(),
+        'recipe': () => RecipePage(recipe: recipe),
+        'cook': () => CookPage(recipe: recipe),
+        'guides': () => const GuidesPage(),
+        'guide': () => GuidePage(guide: pack.guides.first),
       };
 
       final problems = <String>[];
       for (final entry in pages.entries) {
-        await tester.pumpWidget(_host(entry.value(), lang));
+        await tester.pumpWidget(_host(entry.value(), controller, lang));
         await tester.pump(const Duration(milliseconds: 300));
         while (tester.takeException() != null) {}
         try {

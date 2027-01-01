@@ -7,8 +7,8 @@ class AppSpec {
 
   String get package => AppConfig.packageName;
   String get motif => 'fryer';
-  String nameEn = AppConfig.nameEn;
-  String nameAr = AppConfig.nameAr;
+  final String nameEn = AppConfig.nameEn;
+  final String nameAr = AppConfig.nameAr;
 
   String name(bool arabic) => arabic ? nameAr : nameEn;
   String tagline(bool arabic) =>

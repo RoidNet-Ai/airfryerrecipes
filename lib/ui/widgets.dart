@@ -142,12 +142,16 @@ class Figure extends StatelessWidget {
     required this.label,
     this.color,
     this.size = 26,
+    this.icon,
   });
 
   final String value;
   final String label;
   final Color? color;
   final double size;
+
+  /// An optional glyph above the number, for the recipe facts row.
+  final IconData? icon;
 
   @override
   Widget build(BuildContext context) {
@@ -159,6 +163,10 @@ class Figure extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        if (icon != null) ...[
+          Icon(icon, size: 18, color: p.primary),
+          const SizedBox(height: 4),
+        ],
         Text(
           value,
           maxLines: 1,
@@ -328,50 +336,6 @@ class ProgressLine extends StatelessWidget {
   }
 }
 
-
-/// One line saying plainly that what is on screen is a worked example and not
-/// the person's own records, with the action that clears it. One line because
-/// the app's own first screen has to stay whole underneath it.
-class ExampleNotice extends StatelessWidget {
-  const ExampleNotice({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    final c = AppScope.of(context);
-    final s = c.strings;
-    final theme = Theme.of(context);
-    final p = Palette.of(c.spec, theme.brightness);
-    return Container(
-      margin: const EdgeInsets.fromLTRB(20, 8, 20, 0),
-      padding: const EdgeInsetsDirectional.fromSTEB(12, 2, 4, 2),
-      decoration: BoxDecoration(
-        color: p.accentSoft,
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Row(
-        children: [
-          Icon(Icons.info_outline, size: 15, color: p.accent),
-          const SizedBox(width: 7),
-          Expanded(
-            child: Text(
-              s.t('exampleTitle'),
-              style: theme.textTheme.bodySmall?.copyWith(color: p.ink),
-            ),
-          ),
-          TextButton(
-            onPressed: c.clearExample,
-            style: TextButton.styleFrom(
-              padding: const EdgeInsets.symmetric(horizontal: 8),
-              minimumSize: const Size(0, 30),
-              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-            ),
-            child: Text(s.t('exampleClear')),
-          ),
-        ],
-      ),
-    );
-  }
-}
 
 /// The space a floating action button takes at the bottom of a scrolling body:
 /// the extended button's height plus its margin, twice over.
