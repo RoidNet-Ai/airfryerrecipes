@@ -17,6 +17,7 @@ for LANG_CODE in en ar; do
     --build-name="$VERSION_NAME" \
     --build-number="$VERSION_CODE" \
     --dart-define=APP_LANG="$LANG_CODE" \
+    --target-platform android-arm64 \
     -PallowDebugSigning=true
   cp build/app/outputs/flutter-apk/app-release.apk "proof/airfryerrecipes-$LANG_CODE.apk"
   sha256sum "proof/airfryerrecipes-$LANG_CODE.apk"
@@ -31,9 +32,16 @@ for LANG_CODE in en ar; do
   adb pull "/sdcard/home-$LANG_CODE.png" "proof/home-$LANG_CODE.png"
   adb logcat -d > "proof/logcat-$LANG_CODE.txt"
 
-  PID=$(adb shell pidof "$PKG" | tr -d '\r')
-  test -n "$PID" || { echo "the app is not running after launch"; exit 1; }
-  adb shell dumpsys activity activities | grep -m1 mResumedActivity | grep -q airfryerrecipes \
-    || { echo "the app is not the resumed activity"; exit 1; }
+  # Read the state before judging it: a check that prints nothing and exits 1
+  # says nothing about which of the two conditions failed.
+  PID=$(adb shell pidof "$PKG" 2>/dev/null | tr -d '\r' || true)
+  RESUMED=$(adb shell dumpsys activity activities 2>/dev/null | grep -m1 mResumedActivity || true)
+  echo "pid=${PID:-none}"
+  echo "resumed=${RESUMED:-none}"
+  if [ -z "$PID" ]; then echo "the app is not running after launch"; exit 1; fi
+  case "$RESUMED" in
+    *airfryerrecipes*) ;;
+    *) echo "the app is not the resumed activity"; exit 1 ;;
+  esac
   adb uninstall "$PKG"
 done
