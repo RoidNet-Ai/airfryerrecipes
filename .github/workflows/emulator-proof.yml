@@ -77,7 +77,8 @@ jobs:
               flutter build apk --release \
                 --build-name=${{ inputs.version_name }} \
                 --build-number=${{ inputs.version_code }} \
-                --dart-define=APP_LANG=$LANG_CODE
+                --dart-define=APP_LANG=$LANG_CODE \
+                -PallowDebugSigning=true
               cp build/app/outputs/flutter-apk/app-release.apk proof/airfryerrecipes-$LANG_CODE.apk
               adb install -r proof/airfryerrecipes-$LANG_CODE.apk
               adb shell am force-stop com.roidnet.airfryerrecipes
