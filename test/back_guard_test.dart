@@ -66,8 +66,12 @@ void main() {
   /// is about that answer, so the callback is called the way the framework
   /// calls it: didPop false, no result.
   Future<void> pressBack(WidgetTester tester) async {
-    final shell = tester.widget<PopScope<Object?>>(find.byType(PopScope).first);
-    shell.onPopInvokedWithResult!(false, null);
+    // Matched as PopScope<dynamic>, not PopScope<Object?>: the shell's own
+    // type argument comes from inference, and a finder that names the wrong
+    // one finds nothing while the widget sits in the tree.
+    final finder = find.byWidgetPredicate((w) => w is PopScope<dynamic>);
+    final shell = tester.widget<PopScope<dynamic>>(finder.first);
+    shell.onPopInvokedWithResult?.call(false, null);
     await tester.pump(const Duration(milliseconds: 400));
   }
 
