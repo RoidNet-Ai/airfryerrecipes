@@ -51,6 +51,15 @@ Future<void> _loadFonts() async {
     }
     await loader.load();
   }
+  // The material glyphs are not in the test bundle either, so every icon in a
+  // capture drew as an empty box. They ship with the SDK the test runs on.
+  final root = Platform.environment['FLUTTER_ROOT'] ?? '';
+  final icons = File('$root/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf');
+  if (icons.existsSync()) {
+    final loader = FontLoader('MaterialIcons')
+      ..addFont(Future.value(ByteData.sublistView(icons.readAsBytesSync())));
+    await loader.load();
+  }
 }
 
 Future<void> _capture(WidgetTester tester, String name) async {
@@ -132,14 +141,24 @@ void main() {
         await _capture(tester, '${lang}_$name');
       }
 
-      await shot('home', const HomePage());
-      await shot('recipes', const RecipesPage());
-      await shot('recipe', RecipePage(recipe: recipe));
-      await shot('cook', CookPage(recipe: recipe));
-      await shot('times', const TimesPage());
-      await shot('tools', const ToolsPage());
-      await shot('guides', const GuidesPage());
-      await shot('settings', const SettingsPage());
+      final problems = <String>[];
+      Future<void> guarded(String name, Widget page) async {
+        await shot(name, page);
+        final error = tester.takeException();
+        if (error != null) problems.add('$lang $name: $error');
+        while (tester.takeException() != null) {}
+      }
+
+      await guarded('home', const HomePage());
+      await guarded('recipes', const RecipesPage());
+      await guarded('recipe', RecipePage(recipe: recipe));
+      await guarded('cook', CookPage(recipe: recipe));
+      await guarded('times', const TimesPage());
+      await guarded('tools', const ToolsPage());
+      await guarded('guides', const GuidesPage());
+      await guarded('settings', const SettingsPage());
+
+      expect(problems, isEmpty, reason: problems.join('\n'));
     });
   }
 }
