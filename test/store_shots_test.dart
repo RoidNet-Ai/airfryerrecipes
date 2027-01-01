@@ -132,7 +132,7 @@ void main() {
                   child: child ?? const SizedBox.shrink(),
                 ),
               ),
-              home: page,
+              home: Scaffold(body: page),
             ),
           ),
         );
