@@ -93,3 +93,27 @@ flutter:
   #
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/to/font-from-package
+  fonts:
+    # The app shipped no font of its own, so every string drew in the platform
+    # default: an Arabic build on a device whose default font has no Arabic drew
+    # boxes, and the Turkish letters were at the mercy of the device too.
+    # Almarai is the fleet's Arabic family; Baloo Bhaijaan 2 is the fallback
+    # that carries the Turkish letters and the maths symbols Almarai lacks.
+    - family: Almarai
+      fonts:
+        - asset: assets/fonts/Almarai-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Almarai-Bold.ttf
+          weight: 700
+    - family: BalooBhaijaan2
+      fonts:
+        - asset: assets/fonts/BalooBhaijaan2-400.ttf
+          weight: 400
+        - asset: assets/fonts/BalooBhaijaan2-700.ttf
+          weight: 700
+    # The few symbols no text face here carries: the tick and cross in a
+    # results page, the not-equal sign, the arrows. Subset of DejaVu, 19 KB.
+    - family: RoidSymbols
+      fonts:
+        - asset: assets/fonts/RoidSymbols.ttf
+          weight: 400

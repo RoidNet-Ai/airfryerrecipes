@@ -22,7 +22,11 @@ class _AppState extends State<App> {
       debugShowCheckedModeBanner: false,
       theme: ThemeData(colorSchemeSeed: const Color(0xFFE65100), useMaterial3: true),
       darkTheme: ThemeData(
-          colorSchemeSeed: const Color(0xFFE65100),
+                    // Named here, as literals: the coverage guard reads the theme's
+          // source to learn which families the app draws with.
+          fontFamily: 'Almarai',
+          fontFamilyFallback: const ['BalooBhaijaan2', 'RoidSymbols'],
+colorSchemeSeed: const Color(0xFFE65100),
           brightness: Brightness.dark,
           useMaterial3: true),
       home: Directionality(
